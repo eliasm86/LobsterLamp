@@ -2,7 +2,7 @@
 #include <ArduinoJson.h>
 
 // WiFi handling. Joins the saved network; if none is saved, or it can't connect
-// within a short time, it starts an open setup hotspot ("LobserLamp-xxxx") with a
+// within a short time, it starts an open setup hotspot ("LobsterLamp-xxxx") with a
 // captive portal so phones pop up the setup page automatically. While the hotspot
 // is up it keeps retrying the saved network, and closes the hotspot once connected.
 namespace netmgr {

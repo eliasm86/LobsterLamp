@@ -54,12 +54,12 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LobserLamp</title>
+<title>LobsterLamp</title>
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <main>
-  <header><h1>LobserLamp</h1><a class="icon" href="/setup" aria-label="Setup" title="Setup">)rawliteral" GEAR_SVG R"rawliteral(</a></header>
+  <header><h1>LobsterLamp</h1><a class="icon" href="/setup" aria-label="Setup" title="Setup">)rawliteral" GEAR_SVG R"rawliteral(</a></header>
 
   <div class="card hidden" id="printerCard">
     <div class="label"><span>Printer status lights</span><span id="sceneMsg"></span></div>
@@ -289,7 +289,7 @@ const char SETUP_HTML[] PROGMEM = R"rawliteral(<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LobserLamp setup</title>
+<title>LobsterLamp setup</title>
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>

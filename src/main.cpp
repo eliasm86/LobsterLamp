@@ -9,7 +9,7 @@
 
 void setup() {
   Serial.begin(115200);
-  Serial.println("\nLobserLamp starting");
+  Serial.println("\nLobsterLamp starting");
 
   settings::begin();  // WiFi, MQTT and LED strip setup (web page /setup)
   lamp::begin();      // LEDs work even without WiFi

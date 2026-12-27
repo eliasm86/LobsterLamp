@@ -6,8 +6,8 @@
 namespace {
 
 // ---- Defaults, used until changed on the setup page ----
-const char* const DEF_DEVICE_NAME    = "LobserLamp";
-const char* const DEF_HOSTNAME       = "lobserlamp";
+const char* const DEF_DEVICE_NAME    = "LobsterLamp";
+const char* const DEF_HOSTNAME       = "lobsterlamp";
 const uint16_t    DEF_MQTT_PORT      = 1883;
 #if CONFIG_IDF_TARGET_ESP32C3
 const uint8_t     DEF_LED_PIN        = 4;    // C3 Super Mini: next to the 5V and GND pins

@@ -186,7 +186,7 @@ void printerTask(void*) {
       if (first || millis() - lastTryMs >= RETRY_MS) {
         first = false;
         lastTryMs = millis();
-        String id = "lobserlamp-" + String((uint32_t)ESP.getEfuseMac(), HEX);
+        String id = "lobsterlamp-" + String((uint32_t)ESP.getEfuseMac(), HEX);
         Serial.printf("Printer: connecting to %s\n", host.c_str());
         if (mqtt.connect(id.c_str(), "bblp", code.c_str())) {
           Serial.println("Printer: connected");

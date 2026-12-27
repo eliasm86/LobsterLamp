@@ -1,17 +1,17 @@
-# LobserLamp
+# LobsterLamp
 
 **A smart lobster lamp for Home Assistant and/or your Bambu Lab printer.(or just a nice lobster)**
 
 > **TL;DR**
 > 1. **Print** the lobster parts.
 > 2. **Connect** the LED strip to the ESP32: 5V → 5V, GND → GND, DIN → GPIO 13 (GPIO 4 on a C3 Super Mini). [Details](#2-wire-the-led-strip)
-> 3. **Flash** it from Chrome or Edge with the **[web flasher](https://eliasm86.github.io/LobserLamp/)**, and enter your WiFi when asked.
-> 4. **Open** http://lobserlamp.local/, choose which LEDs are the claws and head, then connect [Home Assistant](#home-assistant) or your [Bambu Lab printer](#printer-status-bambu-lab).
+> 3. **Flash** it from Chrome or Edge with the **[web flasher](https://eliasm86.github.io/LobsterLamp/)**, and enter your WiFi when asked.
+> 4. **Open** http://lobsterlamp.local/, choose which LEDs are the claws and head, then connect [Home Assistant](#home-assistant) or your [Bambu Lab printer](#printer-status-bambu-lab).
 
 <p align="center">
-  <img src="images/IMG_5108.JPG" alt="The finished LobserLamp glowing red, with lit claws, on a round base" width="45%">
+  <img src="images/IMG_5108.JPG" alt="The finished LobsterLamp glowing red, with lit claws, on a round base" width="45%">
   &nbsp;
-  <img src="images/IMG_5107.JPG" alt="An unlit LobserLamp printed in light blue" width="45%">
+  <img src="images/IMG_5107.JPG" alt="An unlit LobsterLamp printed in light blue" width="45%">
 </p>
 
 <h3 align="center">🎬 See it in action</h3>
@@ -135,7 +135,7 @@ With a separate supply, the strip takes its power from the supply, and the suppl
 You only need a browser. There's nothing to install and nothing to build.
 
 1. Plug the ESP32 into your computer with a USB cable.
-2. Open the **[LobserLamp web flasher](https://eliasm86.github.io/LobserLamp/)** in **Chrome** or **Edge** on a computer. Firefox, Safari and phones can't do this.
+2. Open the **[LobsterLamp web flasher](https://eliasm86.github.io/LobsterLamp/)** in **Chrome** or **Edge** on a computer. Firefox, Safari and phones can't do this.
 3. Click **Install**, choose the ESP32's port in the list, and confirm.
 4. Wait about a minute while it flashes. When it's done, the flasher offers **Connect to Wi-Fi**. Pick your network, type the password, and click **Visit device**.
 
@@ -151,10 +151,10 @@ That's it! The lamp lights up and its control page opens. If you did the WiFi st
 
 A freshly flashed lamp doesn't know your WiFi yet, so it creates its own network:
 
-1. On your phone, join the WiFi network **`LobserLamp-XXXX`**. It has no password.
+1. On your phone, join the WiFi network **`LobsterLamp-XXXX`**. It has no password.
 2. The setup page pops up by itself. If it doesn't, open **http://192.168.4.1/setup**.
 3. Tap **Scan**, pick your network, enter the password, and tap **Save and restart**.
-4. Your phone goes back to your normal WiFi. Open **http://lobserlamp.local/**, or find the lamp's IP address in your router.
+4. Your phone goes back to your normal WiFi. Open **http://lobsterlamp.local/**, or find the lamp's IP address in your router.
 
 If the lamp ever loses your WiFi, it brings this setup network back by itself (see [When WiFi is lost](#when-wifi-is-lost)).
 
@@ -181,7 +181,7 @@ Your lobster is ready. 🦞
 
 ## The web page
 
-Everything is set from a simple web page that the lamp serves itself. Open **http://lobserlamp.local/** (or the lamp's IP address) in any browser, on your phone or computer. Every change shows on the lamp instantly, and it's saved automatically.
+Everything is set from a simple web page that the lamp serves itself. Open **http://lobsterlamp.local/** (or the lamp's IP address) in any browser, on your phone or computer. Every change shows on the lamp instantly, and it's saved automatically.
 
 <table>
   <tr>
@@ -279,13 +279,13 @@ The LED roles are shared by all statuses. In Printer status mode, Home Assistant
 
 1. Install an MQTT broker, for example the **Mosquitto broker** add-on, and enable the **MQTT** integration.
 2. On the lamp's setup page, enter the broker address (for example `homeassistant.local`), port `1883`, and a user and password.
-3. The lamp appears by itself under **Settings → Devices → MQTT** as **LobserLamp**.
+3. The lamp appears by itself under **Settings → Devices → MQTT** as **LobsterLamp**.
 
 Entities:
 
 | Entity | Type |
 |---|---|
-| LobserLamp | Light: body on/off, colour, brightness, effect |
+| LobsterLamp | Light: body on/off, colour, brightness, effect |
 | Mode | Select |
 | Brightness, Speed, Tail | Number sliders |
 | Pulse speed, Pulse min brightness, Pulse max brightness | Number sliders |
@@ -302,7 +302,7 @@ Entities:
 | Head pulse fade | Number slider, 0–100 % (0 = hard blink, 100 = smooth breathing) |
 | Head pulse sync with claws | Switch: while claw pulse or toggle runs, the head follows it |
 
-MQTT topics start with `lobserlamp/<last 6 hex digits of the MAC>/`, so renaming the lamp doesn't create a new device in Home Assistant.
+MQTT topics start with `lobsterlamp/<last 6 hex digits of the MAC>/`, so renaming the lamp doesn't create a new device in Home Assistant.
 
 ---
 
@@ -368,7 +368,7 @@ Used on first boot, until you change them:
 |---|---|
 | LED pin / count / colour order | GPIO 13 (GPIO 4 on the C3) / 31 / GRB |
 | Max brightness | 255 (100 %) |
-| Device name / hostname | `LobserLamp` / `lobserlamp` |
+| Device name / hostname | `LobsterLamp` / `lobsterlamp` |
 | MQTT | Off (port 1883) |
 | Mode | Lamp Mode |
 | Body | On, red, brightness 80/255, Solid |

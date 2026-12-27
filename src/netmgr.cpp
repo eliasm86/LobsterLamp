@@ -75,7 +75,7 @@ void begin() {
   WiFi.macAddress(mac);
   char suffix[5];
   snprintf(suffix, sizeof(suffix), "%02X%02X", mac[4], mac[5]);
-  apSsid = String("LobserLamp-") + suffix;
+  apSsid = String("LobsterLamp-") + suffix;
 
   lostSinceMs = millis();
   if (hasWifi()) connectSta();

@@ -8,7 +8,7 @@ namespace {
 
 // Fixed prefix for MQTT topics and HA ids, so renaming the device or hostname
 // doesn't create a new device in Home Assistant
-const char* const ID_PREFIX = "lobserlamp";
+const char* const ID_PREFIX = "lobsterlamp";
 
 WiFiClient net;
 PubSubClient mqtt(net);

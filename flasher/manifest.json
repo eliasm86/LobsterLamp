@@ -1,17 +1,17 @@
 {
-  "name": "LobserLamp",
+  "name": "LobsterLamp",
   "version": "VERSION",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "improv": true,
-      "parts": [{ "path": "lobserlamp.bin", "offset": 0 }]
+      "parts": [{ "path": "lobsterlamp.bin", "offset": 0 }]
     },
     {
       "chipFamily": "ESP32-C3",
       "improv": true,
-      "parts": [{ "path": "lobserlamp-c3.bin", "offset": 0 }]
+      "parts": [{ "path": "lobsterlamp-c3.bin", "offset": 0 }]
     }
   ]
 }

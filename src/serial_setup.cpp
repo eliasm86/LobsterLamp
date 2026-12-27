@@ -9,7 +9,7 @@
 
 namespace {
 
-const char* const FW_NAME = "LobserLamp";
+const char* const FW_NAME = "LobsterLamp";
 const char* const FW_VERSION = "1.0.0";
 
 // ---- Improv Serial protocol ----
