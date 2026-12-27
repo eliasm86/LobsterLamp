@@ -1,6 +1,6 @@
 # LobserLamp
 
-**A smart lobster lamp for Home Assistant and your Bambu Lab printer.**
+**A smart lobster lamp for Home Assistant and/or your Bambu Lab printer.**
 
 > **TL;DR**
 > 1. **Print** the lobster parts.
