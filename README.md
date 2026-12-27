@@ -2,6 +2,12 @@
 
 **A smart lobster lamp for Home Assistant and your Bambu Lab printer.**
 
+> **TL;DR**
+> 1. **Print** the lobster parts.
+> 2. **Connect** the LED strip to the ESP32: 5V → 5V, GND → GND, DIN → GPIO 13 (GPIO 4 on a C3 Super Mini). [Details](#2-wire-the-led-strip)
+> 3. **Flash** it from Chrome or Edge with the **[web flasher](https://eliasm86.github.io/LobserLamp/)**, and enter your WiFi when asked.
+> 4. **Open** http://lobserlamp.local/, choose which LEDs are the claws and head, then connect [Home Assistant](#home-assistant) or your [Bambu Lab printer](#printer-status-bambu-lab).
+
 <p align="center">
   <img src="images/IMG_5108.JPG" alt="The finished LobserLamp glowing red, with lit claws, on a round base" width="45%">
   &nbsp;
