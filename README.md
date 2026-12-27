@@ -45,7 +45,7 @@ You don't need to write code or install anything. If you can plug in a USB cable
 
 | Part | What to buy |
 |---|---|
-| **ESP32 board** | Most classic **ESP32 dev boards** (such as the Olimex ESP32-DevKit-LiPo), or the tiny, cheap **ESP32-C3 Super Mini**. It needs a **5V** pin (sometimes labelled **VIN** or **VBUS**) to power the strip. Not sure about your board? See [which ESP32 variants work](#other-boards). |
+| **ESP32 board** | Tested: the **Olimex ESP32-DevKit-LiPo** (classic ESP32) and the **ESP32-C3 Super Mini**. The web flasher works with both. It needs a **5V** pin (sometimes labelled **VIN** or **VBUS**) to power the strip. Other ESP32 boards with WiFi might work, but you'll have to [build from source](#building-from-source-platformio) and work out which pins suit your board. |
 | **LED strip** | An addressable **5 V RGB** strip, such as **WS2812B** (the most common), WS2812, WS2813 or SK6812 RGB. The standard lamp uses **31 LEDs**; up to 127 are supported. |
 | **USB phone charger** (1 A or more) and a USB cable | Powers the whole lamp. A computer's USB port works for flashing, but may not give enough current to light the LEDs brightly. |
 | **3 wires**, and optionally a **330 Ω resistor** | The resistor makes the data signal cleaner. |
@@ -341,24 +341,6 @@ For development, or if you can't use the web flasher:
    ```
 
 No configuration files need editing. WiFi, MQTT and the LED strip are all set up after flashing.
-
-### Other boards
-
-The lamp needs an ESP32 with **built-in WiFi**. The firmware only uses standard ESP32 Arduino libraries, but not every chip in the ESP32 family is the same:
-
-| Chip | Works? | Notes |
-|---|---|---|
-| **ESP32** (the classic one: ESP32-WROOM-32, WROVER, DevKitC, Olimex DevKit-LiPo…) | ✅ **Yes** | What the firmware is built and tested for. The web flasher installs this version automatically. For boards other than the Olimex, building from source with `board = esp32dev` is the safe choice. |
-| **ESP32-S3** | 🟡 Should work, untested | Build from source with your board in [platformio.ini](platformio.ini). On boards with octal PSRAM (N8R8, N16R8…), don't use GPIO 35–37 for the strip. |
-| **ESP32-C3** (Super Mini and other C3 boards) | ✅ **Yes** | The web flasher detects the C3 and installs the C3 version automatically. The LED strip defaults to **GPIO 4**. GPIO 9 (the BOOT button) and the flash, USB and serial pins are left out of the pin list. Some cheap Super Mini batches have weak WiFi because of their antenna design, so keep the lamp near your router if it keeps dropping out. |
-| **ESP32-S2** | ⚠️ Not recommended | Untested, and the pin list doesn't leave out the S2's flash pins, so it's easy to pick one that crashes the board. |
-| **ESP32-C6** | ❌ Not with this setup | Needs a newer Arduino core (3.x) than this project's PlatformIO platform uses. |
-| **ESP32-H2, ESP32-P4** | ❌ No | No built-in WiFi. |
-| **ESP8266** | ❌ No | A different chip family. |
-
-The web flasher only has the classic ESP32 version. For the other chips, use [Building from source](#building-from-source-platformio) and set `board` to your board.
-
-Choose a free GPIO for the strip on the setup page. On the classic ESP32, S3 and C3, the pin list already leaves out flash, USB and serial-console pins.
 
 ### HTTP API
 
